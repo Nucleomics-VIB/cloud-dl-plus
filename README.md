@@ -29,3 +29,7 @@ Options:
     --configure                     Change connection configuration
     -h/--help                       Show this help
 ```
+
+## Tests
+
+Run `bash tests/test_parse_args.sh`. It needs `bash`, `awk` and `shellcheck`. It does not read `~/.cloudconf` and does not connect to a server.

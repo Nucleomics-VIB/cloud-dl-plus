@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version="1.7.3"
+version="1.7.4"
 
 # source: https://github.com/Nucleomics-VIB/cloud-dl-plus
 # forked and edited from: https://github.com/cghdev/cloud-dl
@@ -10,7 +10,9 @@ version="1.7.3"
 # util-linux (column)
 # mailit.sh to send mail (depends on sendmail installed and running)
 # one-time initialize .cloudconf with 'cloud-dl --configure'
-# SP&NC 2024-07-02 version 1.7.3 
+# SP&NC 2024-07-02 version 1.7.3
+# Stephane Plaisance - VIB Nucleomics Core - 2026-12-17 version 1.7.4
+#   parse_args counts the arguments as a number (shellcheck SC2071, #3)
 
 ############## editable settings ##################################################
 
@@ -269,7 +271,7 @@ exists(){ # if exists (1 = file, 2 = dir, 0 = doesn't exist)
 
 parse_args(){
 	[ "$#" == "0" ] && usage && exit
-	while [[ $# > 0 ]];do
+	while (( $# > 0 ));do
 		opt="$1"
 		case $opt in
 			-d|--download)	download "$2"
